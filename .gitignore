@@ -1,0 +1,6 @@
+# Large original PNG frames and the separate local viewer stay off the public repo
+assets/
+viewer.html
+# Photos the page no longer uses
+img/heritage-badge.jpg
+img/r15m-garage.jpg
