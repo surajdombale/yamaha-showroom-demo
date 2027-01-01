@@ -1,6 +1,8 @@
-# Large original PNG frames and the separate local viewer stay off the public repo
+node_modules
+.next
+out
+.env*
+# Large original PNG frames, the separate local viewer and the earlier one-file site stay off the public repo
 assets/
 viewer.html
-# Photos the page no longer uses
-img/heritage-badge.jpg
-img/r15m-garage.jpg
+old-site/
