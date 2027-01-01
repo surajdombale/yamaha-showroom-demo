@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import Card from '@/components/Card';
-import Colours from '@/components/Colours';
 import Enquiry from '@/components/Enquiry';
 import JsonLd from '@/components/JsonLd';
 import Room from '@/components/Room';
@@ -20,7 +19,6 @@ export default async function BikePage({ params }) {
   return <div className="bike">
     <div className="crumb"><Link href="/bikes/">← All bikes</Link><Link href={`/bikes/${next.slug}/`}>{next.name} →</Link></div>
     <Room slug={b.slug} />
-    <Colours bike={b} />
     <section className="facts" id="details">
       <div className="col"><div><h2>About the <span style={{ whiteSpace: 'nowrap' }}>{b.name}</span></h2><p style={{ marginTop: 14 }}>{b.intro}</p></div>
         <ul className="plus">{b.plus.map(x => <li key={x}>{x}</li>)}</ul>

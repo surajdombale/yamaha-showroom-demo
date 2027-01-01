@@ -9,7 +9,7 @@
    cut:    instead of photo, one picture with a transparent background. The bike then
            stands in the dark room. backdrop: lighter grey behind a dark bike.
    looks:  with cut, one transparent picture per colour, written as 'Colour name': 'file'.
-           The colour section on the bike's page switches between them.
+           The colour circles in the 360 view switch between them.
    card, thumb: pictures for the card and the enquiry form.
    Figures and colours are from yamaha-motor-india.com, read on 1 January 2027. */
 const turn = (folder, total, ext = 'webp', pad = 2) =>
