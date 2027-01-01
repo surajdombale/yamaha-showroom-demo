@@ -39,7 +39,9 @@ export const BIKES = [
     colours: ['Ice Storm', 'Cyan Metallic Grey', 'Matte Black'] },
   { slug: 'yamaha-mt-15-v2', thumb: '/img/thumb/mt-15.webp', name: 'MT-15 V2', colour: 'Metallic Black', price: 169400,
     prices: { 'Metallic Silver Cyan': 170300, 'Ice Storm DLX': 180520, 'Vivid Violet Metallic DLX': 180520, 'Metallic Black DLX': 180520, 'Ice Fluo Vermillion DLX': 180520, 'Monster Energy MotoGP Edition': 171800 },
-    cut: '/img/mt-15/mt-15-v2.webp', share: '/img/mt-15/share.jpg', backdrop: '#646a73',
+    cut: '/img/mt-15/mt-15-v2.webp', looks: { 'Metallic Silver Cyan': '/img/mt-15/metallic-silver-cyan.webp', 'Metallic Black DLX': '/img/mt-15/metallic-black-dlx.webp',
+      'Ice Storm DLX': '/img/mt-15/ice-storm-dlx.webp', 'Vivid Violet Metallic DLX': '/img/mt-15/vivid-violet-metallic-dlx.webp',
+      'Ice Fluo Vermillion DLX': '/img/mt-15/ice-fluo-vermillion-dlx.webp', 'Monster Energy MotoGP Edition': '/img/mt-15/motogp-edition.webp' }, share: '/img/mt-15/share.jpg', backdrop: '#646a73',
     series: 'MT series', type: 'Hyper naked', line: 'Upright, light and quick off the line.',
     intro: 'A naked street bike with a liquid-cooled 155 cc engine, six gears and an upright riding position.',
     trio: [['Engine', '155 cc'], ['Power', '18.4 PS'], ['Torque', '14.1 Nm']],
@@ -48,7 +50,9 @@ export const BIKES = [
     colours: ['Metallic Black', 'Metallic Silver Cyan', 'Ice Storm DLX', 'Vivid Violet Metallic DLX', 'Metallic Black DLX', 'Ice Fluo Vermillion DLX', 'Monster Energy MotoGP Edition'] },
   { slug: 'yamaha-r15-v4', thumb: '/img/thumb/r15.webp', name: 'R15 V4', colour: 'Metallic Black', price: 179170, prices: { 'Monster Energy MotoGP Edition': 180370 },
     quick: { 'Matte Pearl White': 183820, 'Racing Blue': 183820, 'Intensity White': 183820 },
-    cut: '/img/r15/r15-v4.webp', share: '/img/r15/share.jpg', backdrop: '#646a73',
+    cut: '/img/r15/r15-v4.webp', looks: { 'Matte Pearl White': '/img/r15/matte-pearl-white.webp',
+      'Racing Blue': '/img/r15/racing-blue.webp', 'Intensity White': '/img/r15/intensity-white.webp',
+      'Dark Knight': '/img/r15/dark-knight.webp', 'Monster Energy MotoGP Edition': '/img/r15/motogp-edition.webp' }, share: '/img/r15/share.jpg', backdrop: '#646a73',
     series: 'R series', type: 'Supersport', line: 'Full fairing, track looks, six gears.',
     intro: 'A fully faired sports bike with a liquid-cooled 155 cc engine, six gears and traction control.',
     trio: [['Engine', '155 cc'], ['Power', '18.4 PS'], ['Torque', '14.2 Nm']],
@@ -57,8 +61,7 @@ export const BIKES = [
     colours: ['Metallic Black', 'Matte Pearl White', 'Racing Blue', 'Intensity White', 'Dark Knight', 'Monster Energy MotoGP Edition'] },
   /* R2 prices: Racing Blue and Matte White Pearl come with the quick shifter, Metallic Grey is the R2M */
   { slug: 'yamaha-r2', thumb: '/img/thumb/r2.webp', name: 'R2', colour: 'Racing Blue', price: 243190, prices: { 'Metallic Black': 234090, 'Dark Bluish Grey': 234090, 'Metallic Grey': 256840 },
-    photo: '/img/r2/racing-blue.webp', back: '/img/back/r2.webp', position: '78% 50%',
-    cut: '/img/r2/metallic-grey.webp', cutColour: 'Metallic Grey', looks: { 'Metallic Grey': '/img/r2/metallic-grey.webp' }, backdrop: '#646a73', share: '/img/share.jpg',
+    cut: '/img/r2/metallic-grey.webp', cutColour: 'Metallic Grey', looks: { 'Racing Blue': '/img/r2/racing-blue-cut.webp', 'Matte White Pearl': '/img/r2/matte-white-pearl.webp', 'Metallic Black': '/img/r2/metallic-black.webp', 'Dark Bluish Grey': '/img/r2/dark-bluish-grey.webp', 'Metallic Grey': '/img/r2/metallic-grey.webp' }, backdrop: '#646a73', share: '/img/share.jpg',
     series: 'R series', type: 'Supersport', line: 'The new 204 cc R bike, above the R15.',
     intro: 'Yamaha’s new supersport with a liquid-cooled 204 cc engine, upside-down front forks and three riding modes.',
     trio: [['Engine', '204 cc'], ['Power', '26.5 PS'], ['Torque', '19.1 Nm']],
@@ -72,8 +75,8 @@ export const BIKES = [
 export const SWATCH = {
   'Matte Titan': '#8f917f', 'Matte Black': '#3d3e41', 'Ice Storm': ['#d4d6d8', '#3b82d6'], 'Cyan Metallic Grey': ['#6b7278', '#35b6c9'],
   'Metallic Black': '#17181a', 'Metallic Silver Cyan': ['#bfc4c8', '#35b6c9'], 'Ice Storm DLX': ['#d4d6d8', '#3b82d6'], 'Vivid Violet Metallic DLX': '#54348c',
-  'Metallic Black DLX': '#17181a', 'Ice Fluo Vermillion DLX': ['#d4d6d8', '#ff4a26'], 'Monster Energy MotoGP Edition': ['#17181a', '#7ac626'],
-  'Matte Pearl White': '#e6e3dc', 'Racing Blue': '#1d4fb8', 'Intensity White': '#f6f7f8', 'Dark Knight': '#2b2c30',
+  'Metallic Black DLX': ['#17181a', '#e5392f'], 'Ice Fluo Vermillion DLX': ['#d4d6d8', '#ff4a26'], 'Monster Energy MotoGP Edition': ['#17181a', '#7ac626'],
+  'Matte Pearl White': ['#e6e3dc', '#2f5fb8'], 'Racing Blue': '#1d4fb8', 'Intensity White': ['#f6f7f8', '#e5392f'], 'Dark Knight': '#2b2c30',
   'Matte White Pearl': '#e9e7e1', 'Dark Bluish Grey': '#5b626c', 'Metallic Grey': ['#4a4c50', '#2f6fd0'],
 };
 
