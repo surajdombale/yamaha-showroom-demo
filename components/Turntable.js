@@ -42,7 +42,7 @@ export default function Turntable({ bike, corner }) {
     let im; for (let d = 0; d < count && !im; d++) im = ready[wrap(f + d)] || ready[wrap(f - d)];
     if (!im) return; const x = c.getContext('2d'), phone = c.clientWidth <= 700, room = c.height * (phone ? .62 : .93);
     const k = Math.min(c.width * (phone ? 1.12 : 1) / im.width, room / im.height), w = im.width * k, h = im.height * k;
-    x.imageSmoothingQuality = 'high'; x.clearRect(0, 0, c.width, c.height); x.drawImage(im, (c.width - w) / 2, phone ? c.height * .76 - h * .89 : c.height * .9 - h * .89, w, h);
+    x.imageSmoothingQuality = 'high'; x.clearRect(0, 0, c.width, c.height); x.drawImage(im, (c.width - w) / 2, phone ? c.height * .68 - h * .89 : c.height * .9 - h * .89, w, h);
   }, [f, load.done]);
 
   const down = e => { if (e.button) return; e.currentTarget.setPointerCapture(e.pointerId); drag.current = e.clientX; };

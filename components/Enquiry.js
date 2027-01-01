@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { BIKES, findBike } from '@/data/bikes';
+import { BIKES, cutout as cutOf, findBike } from '@/data/bikes';
 import { SHOWROOM, asset } from '@/site.config';
 
 const UNSURE = 'Not sure yet', WANTS = ['On-road quote', 'Test ride', 'Exchange my bike', 'Finance'];
@@ -20,7 +20,7 @@ export default function Enquiry({ slug, as: H = 'h2' }) {
     setSent([['Bike', v.bike + (v.colour ? `, ${v.colour}` : '')], ['Interested in', v.want.join(', ')], ['Name', v.name.trim()], ['Mobile', v.phone.trim()], ['Message', v.note.trim()]].filter(x => x[1])); };
   const text = sent ? [`Enquiry for ${SHOWROOM.name}, ${SHOWROOM.town}`, ...sent.map(x => x.join(': '))].join('\n') : '';
   const copy = () => navigator.clipboard.writeText(text).then(() => setSaid('Copied'), () => setSaid('Copy is blocked here. Select the text instead.'));
-  const b = BIKES.find(x => x.name === v.bike), cutout = !!b?.frames, pic = cutout ? b.frames[6] : b ? b.photo : '/img/hero-mt-sunset.webp';
+  const b = BIKES.find(x => x.name === v.bike), cutout = !!cutOf(b), pic = cutout ? cutOf(b, v.colour) : b ? b.photo : '/img/hero-mt-sunset.webp';
   return <section className="enq" id="enquiry">
     <div className="show">
       {cutout && <div className="word" aria-hidden="true">{b.name.split(' ')[0]}</div>}
@@ -37,7 +37,7 @@ export default function Enquiry({ slug, as: H = 'h2' }) {
         <button className="btn" type="button" onClick={() => setSent(null)}>Edit</button><span className="small">{said}</span></div></div>
     : <><div><H>Get your <span style={{ whiteSpace: 'nowrap' }}>on-road</span> quote</H><p style={{ marginTop: 12 }}>Pick a bike and leave your number. The showroom calls you back.</p></div>
       <form onSubmit={submit}>
-        <fieldset><legend>Which bike?</legend><div className="tiles">{BIKES.map(x => <button key={x.slug} type="button" aria-pressed={v.bike === x.name} onClick={() => put({ bike: x.name, colour: x.colour || '' })}><img className={x.frames ? 'cutout' : ''} src={asset(x.thumb)} alt="" loading="lazy" /><span>{x.name}</span></button>)}</div>
+        <fieldset><legend>Which bike?</legend><div className="tiles">{BIKES.map(x => <button key={x.slug} type="button" aria-pressed={v.bike === x.name} onClick={() => put({ bike: x.name, colour: x.colour || '' })}><img className={cutOf(x) ? 'cutout' : ''} style={{ background: x.backdrop }} src={asset(x.thumb)} alt="" loading="lazy" /><span>{x.name}</span></button>)}</div>
           <div className="chips" style={{ marginTop: 10 }}><button type="button" aria-pressed={v.bike === UNSURE} onClick={() => put({ bike: UNSURE, colour: '' })}>{UNSURE}</button></div></fieldset>
         <fieldset><legend>What do you need?</legend><div className="chips">{WANTS.map(w => <button key={w} type="button" aria-pressed={v.want.includes(w)} onClick={() => flip(w)}>{w}</button>)}</div></fieldset>
         <div className="fields"><label className="line" htmlFor="e-name"><input id="e-name" type="text" placeholder=" " autoComplete="name" required maxLength={60} value={v.name} onChange={type('name')} /><span>Your name</span></label>
