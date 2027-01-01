@@ -27,6 +27,6 @@ export default function Layout({ children }) {
       <div><ul className="links">{BIKES.map(b => <li key={b.slug}><Link href={`/bikes/${b.slug}/`}>Yamaha {b.name}</Link></li>)}<li><Link href="/showroom/">Showroom</Link></li><li><Link href="/blog/">Blog</Link></li><li><Link href="/enquire/">Enquire</Link></li></ul>
         {!LIVE && <p>This is a design concept. The showroom name, hours and phone number are samples. Yamaha, FZ, FZ-X, MT-15 and R15 are trademarks of Yamaha Motor Co., Ltd., which has not endorsed it.</p>}
         <p>Some photos show earlier model years. Models and colours can change.</p></div></footer>
-    {LIVE && <JsonLd data={{ '@type': 'MotorcycleDealer', name: S.name, url: full('/'), image: full('/img/share.jpg'), telephone: S.phone, address: { '@type': 'PostalAddress', streetAddress: S.address, addressLocality: S.town, addressRegion: 'Maharashtra', postalCode: '412219', addressCountry: 'IN' } }} />}
+    {LIVE && <JsonLd data={{ '@type': 'MotorcycleDealer', name: S.name, url: full('/'), image: full('/img/share.jpg'), telephone: S.phone, address: { '@type': 'PostalAddress', streetAddress: S.address, addressLocality: S.town, addressRegion: 'Maharashtra', postalCode: S.pin, addressCountry: 'IN' } }} />}
   </body></html>;
 }

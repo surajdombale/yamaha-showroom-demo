@@ -1,6 +1,6 @@
 # Yamaha showroom demo
 
-Design concept for a new motorcycle showroom in Patas, Pune district. Not an official Yamaha website and not endorsed by Yamaha Motor Co., Ltd. Showroom name, phone and hours are samples.
+Design concept for a new motorcycle showroom in Chowfula, Pune district. Not an official Yamaha website and not endorsed by Yamaha Motor Co., Ltd. Showroom name, phone and hours are samples.
 
 Next.js, exported as plain static files.
 
