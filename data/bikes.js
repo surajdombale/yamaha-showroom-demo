@@ -77,7 +77,7 @@ export const SWATCH = {
   'Metallic Black': '#17181a', 'Metallic Silver Cyan': ['#bfc4c8', '#35b6c9'], 'Ice Storm DLX': ['#d4d6d8', '#3b82d6'], 'Vivid Violet Metallic DLX': '#54348c',
   'Metallic Black DLX': ['#17181a', '#e5392f'], 'Ice Fluo Vermillion DLX': ['#d4d6d8', '#ff4a26'], 'Monster Energy MotoGP Edition': ['#17181a', '#7ac626'],
   'Matte Pearl White': ['#e6e3dc', '#2f5fb8'], 'Racing Blue': '#1d4fb8', 'Intensity White': ['#f6f7f8', '#e5392f'], 'Dark Knight': '#2b2c30',
-  'Matte White Pearl': '#e9e7e1', 'Dark Bluish Grey': '#5b626c', 'Metallic Grey': ['#4a4c50', '#2f6fd0'],
+  'Matte White Pearl': '#e9e7e1', 'Dark Bluish Grey': ['#565a69', '#c9243f'], 'Metallic Grey': ['#c3c6ca', '#4b50c8'],
 };
 
 /* Yamaha's list prices for Maharashtra, from yamaha-motor-india.com. Update the date with the prices. */
