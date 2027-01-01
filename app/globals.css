@@ -32,7 +32,10 @@ nav i{position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);transform:scale(calc(var(--zoom,1.02) + var(--out,0)*.08));transition:opacity .45s}
 .photo img.off{opacity:0}
 
-.hero{flex-direction:column;justify-content:space-between;gap:24px;min-height:max(560px,calc(100svh - 92px));--pos:44% 100%}
+.hero{flex-direction:column;justify-content:space-between;gap:24px;min-height:max(560px,calc(100svh - 92px));--pos:50% 35%;background:var(--room)}
+/* the photo has its own lettering on the right, so the card sits below it */
+@media(min-width:901px){.hero{justify-content:flex-end;padding-bottom:28px;min-height:max(700px,calc(100svh - 92px))}.hero .cue{position:absolute;left:var(--gut);bottom:32px}.hero>div.glass{width:440px;padding:26px 28px;gap:12px}.hero h1{font-size:40px}}
+@media(max-width:900px){.hero.scene{--pos:6% 50%;min-height:clamp(720px,calc(100svh - 110px),820px)}.hero.scene>div.glass{align-self:stretch;width:auto}.hero .photo{top:auto;bottom:74px;height:47%}}
 .hero>div.glass{align-self:flex-end;width:min(500px,100%);padding:clamp(20px,3vw,34px);display:grid;gap:14px}
 .cue{align-self:center;display:flex;align-items:center;gap:12px;padding:10px 18px;text-decoration:none;font-weight:600;font-size:15px}
 .cue svg{animation:bob 1.8s ease-in-out infinite}@keyframes bob{50%{transform:translateY(5px)}}
@@ -148,7 +151,6 @@ footer p{font-size:15px}footer h2{font-size:32px;margin-bottom:8px}footer div:la
 @media(max-width:860px){.hub,.enq,.facts,footer{grid-template-columns:minmax(0,1fr)}.show{min-height:460px}.ask{min-height:0;padding-left:var(--gut)}.hub .side{min-height:560px}}
 @media(max-width:700px){
   nav{gap:6px}nav>a{font-size:16px}nav li a{padding:0 5px;font-size:14px}nav li:last-child a{padding-right:0}nav ul{gap:0}
-  .hero{--pos:35% 100%;min-height:max(720px,calc(100svh - 110px))}
   .show{min-height:400px}.room .disc{height:auto;width:84%;top:49%}.stand{width:108%;max-width:none;left:-4%;right:auto;bottom:auto;top:30%;height:38%}.show .word{font-size:30vw;top:17%}.ask{min-height:0;padding:28px var(--gut) 40px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
   .serv,.fields{grid-template-columns:minmax(0,1fr)}
   .room{height:calc(100svh - 58px);max-height:780px}.word{top:13%;font-size:18.5vw}.paint{justify-content:center}.shade{top:21%;gap:10px;font-size:min(22px,5.2vw)}.over.b{flex-direction:column;align-items:stretch;gap:10px}[data-nudge]{left:var(--gut);bottom:142px;justify-content:space-between}.picker button{padding:0 13px}
