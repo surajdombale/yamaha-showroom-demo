@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Card from '@/components/Card';
 import Enquiry from '@/components/Enquiry';
+import KeySpecs from '@/components/KeySpecs';
 import JsonLd from '@/components/JsonLd';
 import Room from '@/components/Room';
 import { BIKES, findBike } from '@/data/bikes';
@@ -19,13 +20,14 @@ export default async function BikePage({ params }) {
   return <div className="bike">
     <div className="crumb"><Link href="/bikes/">← All bikes</Link><Link href={`/bikes/${next.slug}/`}>{next.name} →</Link></div>
     <Room slug={b.slug} />
+    <KeySpecs bike={b} />
     <section className="facts" id="details">
       <div className="col"><div><h2>About the <span style={{ whiteSpace: 'nowrap' }}>{b.name}</span></h2><p style={{ marginTop: 14 }}>{b.intro}</p></div>
         <ul className="plus">{b.plus.map(x => <li key={x}>{x}</li>)}</ul>
         <div className="row"><a className="btn fill" href="#enquiry">Get on-road price</a></div>
         {reads.length > 0 && <div><h3>Read more</h3><ul className="reads">{reads.map(p => <li key={p.slug}><Link href={`/blog/${p.slug}/`}>{p.title}</Link></li>)}</ul></div>}</div>
       <div className="col"><h2>Specifications</h2><dl className="spec">{b.specs.map(([k, x]) => <div key={k}><dt>{k}</dt><dd>{x}</dd></div>)}</dl>
-        <p className="small">Figures and colours from Yamaha Motor India, January 2027. Confirm with the showroom before you buy.{b.photo ? ' The photo may show an earlier model year.' : ''}</p></div>
+        <p className="small">Prices, figures and colours from Yamaha Motor India, January 2027. Confirm with the showroom before you buy.</p></div>
     </section>
     <section className="range"><h2>Other bikes</h2><div className="cards">{BIKES.filter(x => x !== b).map(x => <Card key={x.slug} bike={x} />)}</div></section>
     <Enquiry slug={b.slug} />
