@@ -196,7 +196,7 @@ footer p{font-size:15px}footer h2{font-size:32px;margin-bottom:8px}footer div:la
   nav{gap:6px}nav>a{font-size:16px}nav li a{padding:0 5px;font-size:14px}nav li:last-child a{padding-right:0}nav ul{gap:0}
   .show{min-height:400px}.room .disc{height:auto;width:84%;top:49%}.stand{width:108%;max-width:none;left:-4%;right:auto;bottom:auto;top:30%;height:38%}.show .word{font-size:30vw;top:17%}.ask{min-height:0;padding:28px var(--gut) 40px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
   .serv,.fields{grid-template-columns:minmax(0,1fr)}
-  .room{height:calc(100svh - 58px);max-height:780px}.word{top:13%;font-size:18.5vw}.paint{justify-content:center}.shade{top:21%;gap:10px;font-size:min(22px,5.2vw)}.over.b{flex-direction:column;align-items:stretch;gap:10px}[data-nudge]{left:var(--gut);bottom:142px;justify-content:space-between}.picker button{padding:0 13px}
+  .room{height:calc(100svh - 58px);max-height:780px}.word{top:13%;font-size:18.5vw}.paint{justify-content:safe center}.paint button:not(.turn){flex:0 1 40px;min-width:30px}.paint .turn{padding:0 6px}.shade{top:21%;gap:10px;font-size:min(22px,5.2vw)}.over.b{flex-direction:column;align-items:stretch;gap:10px}[data-nudge]{left:var(--gut);bottom:142px;justify-content:space-between}.picker button{padding:0 13px}
   body:has(.strip) .bike .room{height:calc(100svh - 162px);min-height:520px}.spec div{grid-template-columns:118px minmax(0,1fr)}
   .route{grid-template-columns:minmax(0,1fr);margin-left:8px}.route li,.route li:last-child{border:0;border-left:4px solid var(--room);padding:0 0 18px 22px}.route li:last-child{border-color:transparent}
   .route li::before{top:0;left:-11px}
