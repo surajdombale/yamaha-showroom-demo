@@ -30,7 +30,7 @@ export const BIKES = [
     plus: ['Hybrid engine with stop and start', 'Colour TFT screen with navigation', 'Traction control'],
     colours: ['Matte Titan'] },
   { slug: 'yamaha-fz-s-fi-hybrid', thumb: '/img/thumb/fz-s.webp', name: 'FZ-S Fi Hybrid', colour: 'Matte Black', price: 144660, cut: '/img/fz-s/matte-black.webp',
-    looks: { 'Matte Black': '/img/fz-s/matte-black.webp', 'Ice Storm': '/img/fz-s/ice-storm.webp' }, share: '/img/fz-s/share.jpg', backdrop: '#646a73',
+    looks: { 'Matte Black': '/img/fz-s/matte-black.webp', 'Ice Storm': '/img/fz-s/ice-storm.webp', 'Cyan Metallic Grey': '/img/fz-s/cyan-metallic-grey.webp' }, share: '/img/fz-s/share.jpg', backdrop: '#646a73',
     series: 'FZ series', type: 'Street', line: 'The everyday street bike, now hybrid.',
     intro: 'The familiar FZ street shape with the hybrid engine, a bigger 13-litre tank and the lowest seat of these bikes.',
     trio: [['Engine', '149 cc'], ['Power', '12.4 PS'], ['Torque', '13.3 Nm']],
@@ -73,7 +73,7 @@ export const BIKES = [
 /* Circle for each colour name: one value, or two for a split circle.
    Close matches chosen by eye, not official Yamaha paint codes. */
 export const SWATCH = {
-  'Matte Titan': '#8f917f', 'Matte Black': '#3d3e41', 'Ice Storm': ['#d4d6d8', '#3b82d6'], 'Cyan Metallic Grey': ['#6b7278', '#35b6c9'],
+  'Matte Titan': '#8f917f', 'Matte Black': '#3d3e41', 'Ice Storm': ['#d4d6d8', '#3b82d6'], 'Cyan Metallic Grey': ['#55585c', '#22b8d6'],
   'Metallic Black': '#17181a', 'Metallic Silver Cyan': ['#bfc4c8', '#35b6c9'], 'Ice Storm DLX': ['#d4d6d8', '#3b82d6'], 'Vivid Violet Metallic DLX': '#54348c',
   'Metallic Black DLX': ['#17181a', '#e5392f'], 'Ice Fluo Vermillion DLX': ['#d4d6d8', '#ff4a26'], 'Monster Energy MotoGP Edition': ['#17181a', '#7ac626'],
   'Matte Pearl White': ['#e6e3dc', '#2f5fb8'], 'Racing Blue': '#1d4fb8', 'Intensity White': ['#f6f7f8', '#e5392f'], 'Dark Knight': '#2b2c30',
