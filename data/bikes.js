@@ -6,6 +6,10 @@
            public/img/<folder>/ as 01.webp, 02.webp ... and write
            frames: turn('<folder>', 40) with your own number of photos.
    photo:  shown while a bike has no frames yet.
+   cut:    instead of photo, one picture with a transparent background. The bike then
+           stands in the dark room. backdrop: lighter grey behind a dark bike.
+   looks:  with cut, one transparent picture per colour, written as 'Colour name': 'file'.
+           The colour section on the bike's page switches between them.
    card, thumb: pictures for the card and the enquiry form.
    Figures and colours are from yamaha-motor-india.com, read on 1 January 2027. */
 const turn = (folder, total, ext = 'webp', pad = 2) =>
@@ -21,22 +25,23 @@ export const BIKES = [
     specs: [['Engine', '149 cc, air-cooled, 2-valve'], ['Power', '12.4 PS at 7,250 rpm'], ['Torque', '13.3 Nm at 5,500 rpm'], ['Gearbox', '5-speed'], ['Brakes', 'Disc front 282 mm, disc rear 220 mm'], ['ABS', 'Single channel, front'], ['Weight, fuel tank full', '141 kg'], ['Fuel tank', '10 litres'], ['Seat height', '810 mm']],
     plus: ['Hybrid engine with stop and start', 'Colour TFT screen with navigation', 'Traction control'],
     colours: ['Matte Titan'] },
-  { slug: 'yamaha-fz-s-fi-hybrid', thumb: '/img/thumb/fz-s.webp', name: 'FZ-S Fi Hybrid', photo: '/img/fz-side.webp', position: '50% 55%', zoom: 1.14,
-    series: 'FZ series', type: 'Street', card: '/img/card/fz-s.webp', line: 'The everyday street bike, now hybrid.',
+  { slug: 'yamaha-fz-s-fi-hybrid', thumb: '/img/thumb/fz-s.webp', name: 'FZ-S Fi Hybrid', colour: 'Matte Black', cut: '/img/fz-s/matte-black.webp',
+    looks: { 'Matte Black': '/img/fz-s/matte-black.webp', 'Ice Storm': '/img/fz-s/ice-storm.webp' }, share: '/img/fz-s/share.jpg', backdrop: '#646a73',
+    series: 'FZ series', type: 'Street', line: 'The everyday street bike, now hybrid.',
     intro: 'The familiar FZ street shape with the hybrid engine, a bigger 13-litre tank and the lowest seat of these four bikes.',
     trio: [['Engine', '149 cc'], ['Power', '12.4 PS'], ['Torque', '13.3 Nm']],
     specs: [['Engine', '149 cc, air-cooled, 2-valve'], ['Power', '12.4 PS at 7,250 rpm'], ['Torque', '13.3 Nm at 5,500 rpm'], ['Gearbox', '5-speed'], ['Brakes', 'Disc front 282 mm, disc rear 220 mm'], ['ABS', 'Single channel, front'], ['Weight, fuel tank full', '138 kg'], ['Fuel tank', '13 litres'], ['Seat height', '790 mm']],
     plus: ['Hybrid engine with stop and start', 'Colour TFT screen with navigation', 'Traction control'],
     colours: ['Ice Storm', 'Cyan Metallic Grey', 'Matte Black'] },
-  { slug: 'yamaha-mt-15-v2', thumb: '/img/thumb/mt-15.webp', name: 'MT-15 V2', photo: '/img/mt15-road.webp', position: '50% 84%',
-    series: 'MT series', type: 'Hyper naked', card: '/img/card/mt-15.webp', line: 'Upright, light and quick off the line.',
+  { slug: 'yamaha-mt-15-v2', thumb: '/img/thumb/mt-15.webp', name: 'MT-15 V2', cut: '/img/mt-15/mt-15-v2.webp', share: '/img/mt-15/share.jpg', backdrop: '#646a73',
+    series: 'MT series', type: 'Hyper naked', line: 'Upright, light and quick off the line.',
     intro: 'A naked street bike with a liquid-cooled 155 cc engine, six gears and an upright riding position.',
     trio: [['Engine', '155 cc'], ['Power', '18.4 PS'], ['Torque', '14.1 Nm']],
     specs: [['Engine', '155 cc, liquid-cooled, 4-valve'], ['Power', '18.4 PS at 10,000 rpm'], ['Torque', '14.1 Nm at 7,500 rpm'], ['Gearbox', '6-speed'], ['Brakes', 'Disc front 282 mm, disc rear 220 mm'], ['ABS', 'Dual channel'], ['Weight, fuel tank full', '141 kg'], ['Fuel tank', '10 litres'], ['Seat height', '810 mm']],
     plus: ['Variable valve engine (VVA)', 'Assist and slipper clutch', 'Upside-down front forks', 'Traction control on DLX colours'],
     colours: ['Metallic Black', 'Metallic Silver Cyan', 'Ice Storm DLX', 'Vivid Violet Metallic DLX', 'Metallic Black DLX', 'Ice Fluo Vermillion DLX', 'Monster Energy MotoGP Edition'] },
-  { slug: 'yamaha-r15-v4', thumb: '/img/thumb/r15.webp', name: 'R15 V4', photo: '/img/local-r15-road.webp', position: '50% 97%',
-    series: 'R series', type: 'Supersport', card: '/img/card/r15.webp', line: 'Full fairing, track looks, six gears.',
+  { slug: 'yamaha-r15-v4', thumb: '/img/thumb/r15.webp', name: 'R15 V4', cut: '/img/r15/r15-v4.webp', share: '/img/r15/share.jpg', backdrop: '#646a73',
+    series: 'R series', type: 'Supersport', line: 'Full fairing, track looks, six gears.',
     intro: 'A fully faired sports bike with a liquid-cooled 155 cc engine, six gears and traction control.',
     trio: [['Engine', '155 cc'], ['Power', '18.4 PS'], ['Torque', '14.2 Nm']],
     specs: [['Engine', '155 cc, liquid-cooled, 4-valve'], ['Power', '18.4 PS at 10,000 rpm'], ['Torque', '14.2 Nm at 7,500 rpm'], ['Gearbox', '6-speed'], ['Brakes', 'Disc front 282 mm, disc rear 220 mm'], ['ABS', 'Dual channel'], ['Weight, fuel tank full', '141 kg'], ['Fuel tank', '11 litres'], ['Seat height', '815 mm']],
@@ -44,4 +49,17 @@ export const BIKES = [
     colours: ['Metallic Black', 'Matte Pearl White', 'Racing Blue', 'Intensity White', 'Dark Knight', 'Monster Energy MotoGP Edition'] }
 ];
 
+/* Circle for each colour name: one value, or two for a split circle.
+   Close matches chosen by eye, not official Yamaha paint codes. */
+export const SWATCH = {
+  'Matte Titan': '#8f917f', 'Matte Black': '#3d3e41', 'Ice Storm': ['#d4d6d8', '#3b82d6'], 'Cyan Metallic Grey': ['#6b7278', '#35b6c9'],
+  'Metallic Black': '#17181a', 'Metallic Silver Cyan': ['#bfc4c8', '#35b6c9'], 'Ice Storm DLX': ['#d4d6d8', '#3b82d6'], 'Vivid Violet Metallic DLX': '#54348c',
+  'Metallic Black DLX': '#17181a', 'Ice Fluo Vermillion DLX': ['#d4d6d8', '#ff4a26'], 'Monster Energy MotoGP Edition': ['#17181a', '#7ac626'],
+  'Matte Pearl White': '#e6e3dc', 'Racing Blue': '#1d4fb8', 'Intensity White': '#f6f7f8', 'Dark Knight': '#2b2c30',
+};
+
+/* The picture of one colour, if there is a photo of it */
+export const photoOf = (b, colour) => b.looks?.[colour] || (colour && colour === b.colour ? cutout(b) : undefined);
+/* The transparent picture of a bike, if it has one */
+export const cutout = (b, colour) => b?.looks?.[colour] || b?.cut || b?.frames?.[6];
 export const findBike = slug => BIKES.find(b => b.slug === slug);
